@@ -51,6 +51,19 @@ section.info{padding:10px 0 50px;display:grid;grid-template-columns:repeat(auto-
 .info h3{margin-bottom:8px}.info p{color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);text-align:center}
 footer a{color:var(--accent)}
+
+.show{padding:20px 0}.show h2.sec{font-size:clamp(1.6rem,4vw,2.4rem);text-align:center;margin:30px 0 6px}.show p.sub{text-align:center;color:var(--muted);margin-bottom:30px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;padding:34px 0;border-top:1px solid var(--line)}
+.feat:nth-child(even) .media{order:2}
+.feat h3{font-size:1.7rem;margin:8px 0}.feat p{color:var(--muted);font-size:1.05rem}
+.feat .media{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.feat .media img{width:min(300px,86vw);border-radius:22px;border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.feat .media img.small{width:min(180px,42vw)}
+.feat iframe{width:min(300px,86vw);aspect-ratio:9/16;border:0;border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.faq{padding:20px 0 50px}.faq h2{text-align:center;font-size:2rem;margin:26px 0}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin:12px auto;max-width:760px}
+.faq summary{font-weight:700;cursor:pointer}.faq p{color:var(--muted);margin-top:8px}
+@media(max-width:760px){.feat{grid-template-columns:1fr}.feat:nth-child(even) .media{order:0}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.hero{padding-top:26px}nav a{padding:9px 12px}}
 </style>
 </head>
@@ -82,6 +95,13 @@ footer a{color:var(--accent)}
 
 <main class="grid" id="apps"></main>
 
+
+<section class="show" id="vitrine"><h2 class="sec">Conheça cada app de perto</h2><p class="sub">Telas reais e vídeos oficiais do canal Jonas Apps no YouTube.</p><div id="feats"></div></section>
+<section class="faq"><h2>Perguntas frequentes</h2>
+<details><summary>Os apps são grátis?</summary><p>Sim, grátis para começar. Quem quiser mais assina o Pro, com preço justo por país.</p></details>
+<details><summary>Funcionam offline?</summary><p>Sim. Os dados ficam no teu aparelho, sem conta e sem coleta.</p></details>
+<details><summary>Quando lançam na Play Store?</summary><p>MATICA, Bolso em Dia, OilTrack, Babycolor e Eco estão em teste fechado. Oráculo dos Sonhos, Maré e Vez são os próximos da fila.</p></details>
+<details><summary>Em quais idiomas?</summary><p>9 idiomas, automático pelo idioma do celular.</p></details></section>
 <section class="info">
   <div><h3>Privacidade de verdade</h3><p>Os teus dados ficam no teu aparelho. Sem conta, sem rastreamento, sem vender informação de ninguém.</p></div>
   <div><h3>Preço justo</h3><p>Versão grátis de verdade e Pro barato, ligado à tua conta Google: trocou de celular, o Pro volta contigo.</p></div>
@@ -95,11 +115,11 @@ footer a{color:var(--accent)}
 
 <script>
 const APPS=[
- {id:'matica',name:'MATICA Matemática',cat:'Educação',group:'educacao',status:'Teste fechado na Play Store',desc:'Matemática em passinhos: níveis do 1+1 até funções, depois níveis infinitos cada vez mais difíceis. Escreve o número com o dedo!',video:'https://youtube.com/shorts/ET_iHoc9BA0'},
- {id:'bolso',name:'Bolso em Dia',cat:'Finanças',group:'utilidade',status:'Teste fechado na Play Store',desc:'Descobre quanto sobra por dia: gastos, receitas, contas recorrentes, metas e orçamento em PDF.',video:'https://youtube.com/shorts/CdOat3uCZsw'},
- {id:'oiltrack',name:'OilTrack',cat:'Auto e veículos',group:'utilidade',status:'Teste fechado na Play Store',desc:'Troca de óleo sem esquecer: conta os km mesmo com o app fechado e avisa na hora certa. Gastos, combustível e documentos do carro.',video:''},
- {id:'babycolor',name:'Babycolor',cat:'Infantil',group:'educacao',status:'Teste fechado na Play Store',desc:'Cores, números e sons para os pequenos aprenderem brincando, com voz carinhosa.',video:''},
- {id:'eco',name:'Eco',cat:'Música e áudio',group:'utilidade',status:'Teste fechado na Play Store',desc:'Gravador de áudio e de tela com som interno, simples e direto.',video:''},
+ {id:'matica',name:'MATICA Matemática',cat:'Educação',group:'educacao',status:'Teste fechado na Play Store',desc:'Matemática em passinhos: níveis do 1+1 até funções, depois níveis infinitos cada vez mais difíceis. Escreve o número com o dedo!',video:'HtYpqK2YjSo'},
+ {id:'bolso',name:'Bolso em Dia',cat:'Finanças',group:'utilidade',status:'Teste fechado na Play Store',desc:'Descobre quanto sobra por dia: gastos, receitas, contas recorrentes, metas e orçamento em PDF.',video:'CdOat3uCZsw'},
+ {id:'oiltrack',name:'OilTrack',cat:'Auto e veículos',group:'utilidade',status:'Teste fechado na Play Store',desc:'Troca de óleo sem esquecer: conta os km mesmo com o app fechado e avisa na hora certa. Gastos, combustível e documentos do carro.',video:'uBYBtQvN3-k'},
+ {id:'babycolor',name:'Babycolor',cat:'Infantil',group:'educacao',status:'Teste fechado na Play Store',desc:'Cores, números e sons para os pequenos aprenderem brincando, com voz carinhosa.',video:'XsuWzklO1fE'},
+ {id:'eco',name:'Eco',cat:'Música e áudio',group:'utilidade',status:'Teste fechado na Play Store',desc:'Gravador de áudio e de tela com som interno, simples e direto.',video:'J3Ede4YS_9o'},
  {id:'oraculo',name:'Oráculo dos Sonhos',cat:'Estilo de vida',group:'utilidade',status:'Na fila de lançamento',desc:'Interpretação de sonhos, horóscopo e numerologia para reflexão e autoconhecimento.',video:''},
  {id:'mare',name:'Maré',cat:'Jogos',group:'jogos',status:'Na fila de lançamento',desc:'Jogo infantil subaquático: uma água-viva herói defendendo o mar das hordas.',video:''},
  {id:'vez',name:'Vez',cat:'Produtividade',group:'utilidade',status:'Na fila de lançamento',desc:'Tabela de tarefas da semana para organizar e compartilhar com quem divide a rotina.',video:''},
@@ -116,12 +136,21 @@ function render(f){
       <p>${a.desc}</p>
       <div class="actions">
         <span class="btn soon">Em breve na Play Store</span>
-        ${a.video?`<a class="btn video" href="${a.video}" target="_blank" rel="noopener">Ver vídeo</a>`:''}
+        ${a.video?`<a class="btn video" href="https://youtube.com/shorts/${a.video}" target="_blank" rel="noopener">Ver vídeo</a>`:''}
       </div>
     </div>
   </article>`).join('');
 }
 render('todos');
+const EXTRA={mare:['mare-jogando-chefao-rainha.webp','mare-jogando-vulcao.webp','mare-skins-lendarias.webp']};
+document.getElementById('feats').innerHTML=APPS.map(a=>`
+<article class="feat"><div class="media">
+<img src="assets/${a.id}-shot.webp" alt="Tela do ${a.name}" loading="lazy">
+${(EXTRA[a.id]||[]).map(x=>`<img class="small" src="assets/${x}" alt="Tela do ${a.name}" loading="lazy">`).join('')}
+${a.video?`<iframe src="https://www.youtube-nocookie.com/embed/${a.video}" title="Vídeo do ${a.name} no YouTube" loading="lazy" allow="accelerometer;autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe>`:''}
+</div><div><div class="cat">${a.cat}</div><h3>${a.name}</h3><span class="status">${a.status}</span><p style="margin-top:12px">${a.desc}</p>
+<div class="actions"><span class="btn soon">Em breve na Play Store</span>${a.video?`<a class="btn video" href="https://youtube.com/shorts/${a.video}" target="_blank" rel="noopener">Abrir no YouTube</a>`:''}</div></div></article>`).join('');
+
 document.getElementById('filters').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b)return;
   document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x===b));
