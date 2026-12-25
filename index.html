@@ -86,6 +86,27 @@ footer a{color:var(--accent)}
 .faq summary{font-weight:700;cursor:pointer}.faq p{color:var(--muted);margin-top:8px}
 @media(max-width:760px){.feat{grid-template-columns:1fr}.feat:nth-child(even) .media{order:0}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.hero{padding-top:26px}nav a{padding:9px 12px}}
+/* Responsividade mobile: nada pode estourar a largura ao clicar num app */
+html,body{overflow-x:clip;max-width:100%}
+img,iframe,video{max-width:100%}
+.wrap,.feat,.feat>*,.feat-body,.media,.gallery,.card,.mini,.step,.info div{min-width:0;max-width:100%}
+.gallery .strip{max-width:100%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.feat .media>*{max-width:100%}
+.feat{scroll-margin-top:16px}
+@media(max-width:760px){
+ .wrap{padding:0 16px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .mini-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .steps,.info{grid-template-columns:minmax(0,1fr)}
+ .feat{gap:20px}
+ .feat .media img,.video-embed,.video-card{width:min(300px,100%)}
+ .feat .media img.small{width:min(180px,calc(50% - 7px))}
+ .gallery img{width:min(200px,70vw)}
+ .actions .btn{flex:1 1 140px}
+ header{justify-content:center;text-align:center}
+ nav{justify-content:center}
+}
+@media(max-width:380px){.mini-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mini{padding:14px 8px}.logo{font-size:1.3rem}}
 </style>
 </head>
 <body>
