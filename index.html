@@ -59,7 +59,22 @@ footer a{color:var(--accent)}
 .feat .media{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .feat .media img{width:min(300px,86vw);border-radius:22px;border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.4)}
 .feat .media img.small{width:min(180px,42vw)}
-.feat iframe{width:min(300px,86vw);aspect-ratio:9/16;border:0;border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.video-card{position:relative;display:block;width:min(300px,86vw);border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.4);text-decoration:none}
+.video-card img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
+.video-card .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4rem;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.8)}
+.video-label{position:absolute;left:0;right:0;bottom:0;padding:14px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-weight:700;text-align:center}
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;padding:10px 0 30px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;text-align:center;text-decoration:none;display:flex;flex-direction:column;gap:8px;align-items:center}
+.mini img{width:64px;height:64px;border-radius:16px}.mini span{color:var(--gold);font-size:.8rem;font-weight:700}
+.feat-body{display:flex;flex-direction:column;gap:12px}.feat .head{display:flex;gap:14px;align-items:center}.feat .icon{width:64px;height:64px;border-radius:16px}
+.feat h4{margin-top:6px}.feats{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;color:var(--muted)}
+.feats li:before{content:"✓ ";color:var(--accent);font-weight:800}
+.ficha{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:18px;padding:16px}
+.ficha dt{color:var(--accent);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em}.ficha dd{color:var(--text)}
+.how{padding:30px 0}.how h2,.cta h2{text-align:center;font-size:clamp(1.6rem,4vw,2.4rem);margin:20px 0 8px}.how p.sub,.cta p{text-align:center;color:var(--muted);max-width:680px;margin:0 auto 26px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}.step b{color:var(--gold);font-size:1.6rem}.step p{color:var(--muted);margin-top:8px}
+.cta{text-align:center;padding:40px 0 60px}.cta .btn{display:inline-flex;padding:16px 30px;font-size:1.05rem}
+@media(max-width:560px){.feats,.ficha{grid-template-columns:1fr}}
 .faq{padding:20px 0 50px}.faq h2{text-align:center;font-size:2rem;margin:26px 0}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin:12px auto;max-width:760px}
 .faq summary{font-weight:700;cursor:pointer}.faq p{color:var(--muted);margin-top:8px}
@@ -69,93 +84,101 @@ footer a{color:var(--accent)}
 </head>
 <body>
 <div class="wrap">
-<header>
-  <div class="logo"><img src="assets/perfil-apps.webp" alt="Perfil Jonas.dev Apps">Jonas<span>.dev</span></div>
-  <nav>
-    <a href="#apps">Aplicativos</a>
-    <a href="https://jonasmgs.github.io/fabrica-de-apps-politica/">Privacidade</a>
-    <a href="mailto:gastroon@gmail.com">Contato</a>
-  </nav>
-</header>
+<header><div class="logo"><img src="assets/perfil-apps.webp" alt="Perfil Jonas.dev Apps">Jonas<span>.dev</span></div>
+<nav><a href="#apps">Aplicativos</a><a href="#como">Como funciona</a><a href="#faq">Perguntas</a><a href="https://jonasmgs.github.io/fabrica-de-apps-politica/">Privacidade</a><a href="mailto:gastroon@gmail.com">Contato</a></nav></header>
 
 <div class="hero">
-  <img class="cover" src="assets/capa-apps.webp" alt="Nossos Apps — aplicativos que facilitam sua vida, para Android" width="1024" height="858" fetchpriority="high">
-  <img class="profile-photo" src="assets/perfil-apps.webp" alt="Perfil Jonas.dev Apps">
-  <h1>Apps simples que <em>resolvem</em> o teu dia a dia</h1>
-  <p>Feitos no Brasil para o mundo inteiro: funcionam offline, em 9 idiomas, sem cadastro e sem coletar os teus dados. Grátis para começar, Pro justo para quem quer mais.</p>
-  <div class="badges"><span>Capão da Canoa · Brasil</span><span>9 idiomas</span><span>Sem coleta de dados</span><span>Funciona offline</span></div>
+<img class="cover" src="assets/capa-apps.webp" alt="Nossos Apps — aplicativos que facilitam sua vida, para Android" width="1024" height="858" fetchpriority="high">
+<img class="profile-photo" src="assets/perfil-apps.webp" alt="Perfil Jonas.dev Apps">
+<h1>Apps simples que <em>resolvem</em> o teu dia a dia</h1>
+<p>Feitos em Capão da Canoa, Brasil, para o mundo inteiro. Grátis para começar, Pro justo para quem quer mais, em 9 idiomas e sem coletar os teus dados.</p>
+<div class="badges"><span>Capão da Canoa · Brasil</span><span>8 apps</span><span>9 idiomas</span><span>Sem coleta de dados</span><span>Android</span></div>
 </div>
 
-<div class="filters" id="filters">
-  <button class="active" data-f="todos">Todos</button>
-  <button data-f="utilidade">Utilidade</button>
-  <button data-f="educacao">Educação</button>
-  <button data-f="jogos">Jogos</button>
-</div>
+<section id="apps"><h2 style="text-align:center;font-size:clamp(1.6rem,4vw,2.4rem);margin:26px 0 18px">Nossos aplicativos</h2>
+<div class="mini-grid"><a class="mini" href="#matica"><img src="assets/matica-icon.webp" alt="Ícone do MATICA Matemática"><strong>MATICA Matemática</strong><span>Teste fechado na Play Store</span></a><a class="mini" href="#bolso"><img src="assets/bolso-icon.webp" alt="Ícone do Bolso em Dia"><strong>Bolso em Dia</strong><span>Teste fechado na Play Store</span></a><a class="mini" href="#oiltrack"><img src="assets/oiltrack-icon.webp" alt="Ícone do OilTrack"><strong>OilTrack</strong><span>Teste fechado na Play Store</span></a><a class="mini" href="#babycolor"><img src="assets/babycolor-icon.webp" alt="Ícone do Babycolor"><strong>Babycolor</strong><span>Teste fechado na Play Store</span></a><a class="mini" href="#eco"><img src="assets/eco-icon.webp" alt="Ícone do Eco"><strong>Eco</strong><span>Teste fechado na Play Store</span></a><a class="mini" href="#oraculo"><img src="assets/oraculo-icon.webp" alt="Ícone do Oráculo dos Sonhos"><strong>Oráculo dos Sonhos</strong><span>Na fila de lançamento</span></a><a class="mini" href="#mare"><img src="assets/mare-icon.webp" alt="Ícone do Maré"><strong>Maré</strong><span>Na fila de lançamento</span></a><a class="mini" href="#vez"><img src="assets/vez-icon.webp" alt="Ícone do Vez"><strong>Vez</strong><span>Na fila de lançamento</span></a></div></section>
 
-<main class="grid" id="apps"></main>
+<section class="how" id="como"><h2>Como funciona a fábrica</h2>
+<p class="sub">Cada app nasce de uma necessidade real, é testado em aparelhos de 2 a 8 GB e só lança depois de passar no teste fechado da Play Store.</p>
+<div class="steps">
+<div class="step"><b>1</b><h3>Pesquisa</h3><p>Estudamos o que já existe no mundo e no Brasil antes de construir qualquer app.</p></div>
+<div class="step"><b>2</b><h3>Construção</h3><p>Identidade própria por app, simples de usar, em 9 idiomas desde o primeiro dia.</p></div>
+<div class="step"><b>3</b><h3>Teste em aparelhos</h3><p>Emulador em 2, 4, 6 e 8 GB e teste real no celular antes de lançar.</p></div>
+<div class="step"><b>4</b><h3>Teste fechado</h3><p>Testadores reais usam por 14 dias na Play Store antes da publicação para todos.</p></div>
+</div></section>
 
-
-<section class="show" id="vitrine"><h2 class="sec">Conheça cada app de perto</h2><p class="sub">Telas reais e vídeos oficiais do canal Jonas Apps no YouTube.</p><div id="feats"></div></section>
-<section class="faq"><h2>Perguntas frequentes</h2>
-<details><summary>Os apps são grátis?</summary><p>Sim, grátis para começar. Quem quiser mais assina o Pro, com preço justo por país.</p></details>
-<details><summary>Funcionam offline?</summary><p>Sim. Os dados ficam no teu aparelho, sem conta e sem coleta.</p></details>
-<details><summary>Quando lançam na Play Store?</summary><p>MATICA, Bolso em Dia, OilTrack, Babycolor e Eco estão em teste fechado. Oráculo dos Sonhos, Maré e Vez são os próximos da fila.</p></details>
-<details><summary>Em quais idiomas?</summary><p>9 idiomas, automático pelo idioma do celular.</p></details></section>
-<section class="info">
-  <div><h3>Privacidade de verdade</h3><p>Os teus dados ficam no teu aparelho. Sem conta, sem rastreamento, sem vender informação de ninguém.</p></div>
-  <div><h3>Preço justo</h3><p>Versão grátis de verdade e Pro barato, ligado à tua conta Google: trocou de celular, o Pro volta contigo.</p></div>
-  <div><h3>Suporte direto</h3><p>Fala comigo em <a href="mailto:gastroon@gmail.com">gastroon@gmail.com</a> ou no WhatsApp 51 99381-9266.</p></div>
+<section class="show" id="vitrine"><h2 class="sec">Conheça cada app de perto</h2>
+<p class="sub">Telas reais, tudo o que tem em cada app e vídeos oficiais do canal Jonas Apps — o vídeo abre no aplicativo do YouTube.</p>
+<article class="feat" id="matica"><div class="media"><img class="shot" src="assets/matica-shot.webp" alt="Tela do MATICA Matemática" loading="lazy"><a class="video-card" href="https://www.youtube.com/shorts/HtYpqK2YjSo" target="_blank" rel="noopener" aria-label="Assistir vídeo do MATICA Matemática no YouTube"><img src="https://i.ytimg.com/vi/HtYpqK2YjSo/hqdefault.jpg" alt="Vídeo do MATICA Matemática no YouTube" loading="lazy"><span class="play">▶</span><span class="video-label">Assistir no YouTube</span></a></div>
+<div class="feat-body"><div class="head"><img class="icon" src="assets/matica-icon.webp" alt="Ícone do MATICA Matemática"><div><div class="cat">Educação</div><h3>MATICA Matemática</h3></div></div>
+<span class="status">Teste fechado na Play Store</span><p class="desc">Matemática em passinhos, do 1+1 até funções, trigonometria, logaritmo e matrizes. Uma trilha de 72 níveis e depois níveis infinitos cada vez mais difíceis, na ordem em que a escola ensina no mundo inteiro. A criança escreve o número com o dedo, como no caderno.</p>
+<h4>O que tem no app</h4><ul class="feats"><li>72 níveis + níveis infinitos</li><li>Níveis 1–18 grátis, Pro a partir do 19</li><li>Escreve o número com o dedo</li><li>Soma, subtração, multiplicação e divisão</li><li>Frações, geometria, porcentagem e proporcionalidade</li><li>Equações, funções, trigonometria e matrizes</li></ul>
+<dl class="ficha"><div><dt>Idiomas</dt><dd>9 idiomas, automático</dd></div><div><dt>Internet</dt><dd>Funciona offline</dd></div><div><dt>Preço</dt><dd>Grátis + Pro</dd></div><div><dt>Estado</dt><dd>Teste fechado na Play Store</dd></div></dl>
+<div class="actions"><span class="btn soon">Em breve na Play Store</span><a class="btn video" href="https://www.youtube.com/shorts/HtYpqK2YjSo" target="_blank" rel="noopener">▶ Vídeo no YouTube</a></div></div></article>
+<article class="feat" id="bolso"><div class="media"><img class="shot" src="assets/bolso-shot.webp" alt="Tela do Bolso em Dia" loading="lazy"><a class="video-card" href="https://www.youtube.com/shorts/CdOat3uCZsw" target="_blank" rel="noopener" aria-label="Assistir vídeo do Bolso em Dia no YouTube"><img src="https://i.ytimg.com/vi/CdOat3uCZsw/hqdefault.jpg" alt="Vídeo do Bolso em Dia no YouTube" loading="lazy"><span class="play">▶</span><span class="video-label">Assistir no YouTube</span></a></div>
+<div class="feat-body"><div class="head"><img class="icon" src="assets/bolso-icon.webp" alt="Ícone do Bolso em Dia"><div><div class="cat">Finanças</div><h3>Bolso em Dia</h3></div></div>
+<span class="status">Teste fechado na Play Store</span><p class="desc">Descobre quanto sobra por dia. Registra gastos e receitas, contas recorrentes, metas e lista de compras com orçamento e alerta de cores. No fim, gera orçamento e proposta em PDF para compartilhar.</p>
+<h4>O que tem no app</h4><ul class="feats"><li>Quanto sobra por dia</li><li>Gastos, receitas e contas recorrentes</li><li>Metas de economia</li><li>Lista de compras com orçamento</li><li>Alerta verde, amarelo e vermelho</li><li>Orçamento e proposta em PDF</li></ul>
+<dl class="ficha"><div><dt>Idiomas</dt><dd>9 idiomas, automático</dd></div><div><dt>Internet</dt><dd>Funciona offline</dd></div><div><dt>Preço</dt><dd>Grátis + Pro R$ 5,90/mês</dd></div><div><dt>Estado</dt><dd>Teste fechado na Play Store</dd></div></dl>
+<div class="actions"><span class="btn soon">Em breve na Play Store</span><a class="btn video" href="https://www.youtube.com/shorts/CdOat3uCZsw" target="_blank" rel="noopener">▶ Vídeo no YouTube</a></div></div></article>
+<article class="feat" id="oiltrack"><div class="media"><img class="shot" src="assets/oiltrack-shot.webp" alt="Tela do OilTrack" loading="lazy"><a class="video-card" href="https://www.youtube.com/shorts/uBYBtQvN3-k" target="_blank" rel="noopener" aria-label="Assistir vídeo do OilTrack no YouTube"><img src="https://i.ytimg.com/vi/uBYBtQvN3-k/hqdefault.jpg" alt="Vídeo do OilTrack no YouTube" loading="lazy"><span class="play">▶</span><span class="video-label">Assistir no YouTube</span></a></div>
+<div class="feat-body"><div class="head"><img class="icon" src="assets/oiltrack-icon.webp" alt="Ícone do OilTrack"><div><div class="cat">Auto e veículos</div><h3>OilTrack</h3></div></div>
+<span class="status">Teste fechado na Play Store</span><p class="desc">Troca de óleo sem esquecer: conta os quilômetros mesmo com o app fechado e avisa na hora certa. Controla gastos do carro, combustível, documentos e manutenção de vários veículos.</p>
+<h4>O que tem no app</h4><ul class="feats"><li>Conta km com o app fechado</li><li>Aviso na hora da troca de óleo</li><li>Gastos e combustível do carro</li><li>Documentos e manutenção</li><li>Vários veículos</li><li>Histórico completo</li></ul>
+<dl class="ficha"><div><dt>Idiomas</dt><dd>9 idiomas, automático</dd></div><div><dt>Internet</dt><dd>Funciona offline</dd></div><div><dt>Preço</dt><dd>Grátis + Pro</dd></div><div><dt>Estado</dt><dd>Teste fechado na Play Store</dd></div></dl>
+<div class="actions"><span class="btn soon">Em breve na Play Store</span><a class="btn video" href="https://www.youtube.com/shorts/uBYBtQvN3-k" target="_blank" rel="noopener">▶ Vídeo no YouTube</a></div></div></article>
+<article class="feat" id="babycolor"><div class="media"><img class="shot" src="assets/babycolor-shot.webp" alt="Tela do Babycolor" loading="lazy"><a class="video-card" href="https://www.youtube.com/shorts/XsuWzklO1fE" target="_blank" rel="noopener" aria-label="Assistir vídeo do Babycolor no YouTube"><img src="https://i.ytimg.com/vi/XsuWzklO1fE/hqdefault.jpg" alt="Vídeo do Babycolor no YouTube" loading="lazy"><span class="play">▶</span><span class="video-label">Assistir no YouTube</span></a></div>
+<div class="feat-body"><div class="head"><img class="icon" src="assets/babycolor-icon.webp" alt="Ícone do Babycolor"><div><div class="cat">Infantil</div><h3>Babycolor</h3></div></div>
+<span class="status">Teste fechado na Play Store</span><p class="desc">Cores, números e sons para os pequenos aprenderem brincando. Cada cor ligada a um objeto, nome falado com voz carinhosa de professora, matemática de bebê e tela deitada feita para criança. Sem anúncios, com trava dos pais na área de compra.</p>
+<h4>O que tem no app</h4><ul class="feats"><li>Cores ligadas a objetos</li><li>Números e matemática de bebê</li><li>Voz carinhosa que fala o nome</li><li>Sem anúncios</li><li>Trava dos pais na compra</li><li>Tela deitada para criança</li></ul>
+<dl class="ficha"><div><dt>Idiomas</dt><dd>9 idiomas, automático</dd></div><div><dt>Internet</dt><dd>Funciona offline</dd></div><div><dt>Preço</dt><dd>Grátis + Pro, sem anúncios</dd></div><div><dt>Estado</dt><dd>Teste fechado na Play Store</dd></div></dl>
+<div class="actions"><span class="btn soon">Em breve na Play Store</span><a class="btn video" href="https://www.youtube.com/shorts/XsuWzklO1fE" target="_blank" rel="noopener">▶ Vídeo no YouTube</a></div></div></article>
+<article class="feat" id="eco"><div class="media"><img class="shot" src="assets/eco-shot.webp" alt="Tela do Eco" loading="lazy"><a class="video-card" href="https://www.youtube.com/shorts/J3Ede4YS_9o" target="_blank" rel="noopener" aria-label="Assistir vídeo do Eco no YouTube"><img src="https://i.ytimg.com/vi/J3Ede4YS_9o/hqdefault.jpg" alt="Vídeo do Eco no YouTube" loading="lazy"><span class="play">▶</span><span class="video-label">Assistir no YouTube</span></a></div>
+<div class="feat-body"><div class="head"><img class="icon" src="assets/eco-icon.webp" alt="Ícone do Eco"><div><div class="cat">Música e áudio</div><h3>Eco</h3></div></div>
+<span class="status">Teste fechado na Play Store</span><p class="desc">Gravador de áudio e de tela com som interno do jogo ou do app, simples e direto. Grava, ouve, renomeia e compartilha sem complicação.</p>
+<h4>O que tem no app</h4><ul class="feats"><li>Grava áudio do microfone</li><li>Grava tela com som interno</li><li>Vídeos gravados organizados</li><li>Título manual ou automático</li><li>Compartilha direto</li><li>Pro sem anúncios</li></ul>
+<dl class="ficha"><div><dt>Idiomas</dt><dd>9 idiomas, automático</dd></div><div><dt>Internet</dt><dd>Funciona offline</dd></div><div><dt>Preço</dt><dd>Grátis com anúncios + Pro R$ 4,90/mês</dd></div><div><dt>Estado</dt><dd>Teste fechado na Play Store</dd></div></dl>
+<div class="actions"><span class="btn soon">Em breve na Play Store</span><a class="btn video" href="https://www.youtube.com/shorts/J3Ede4YS_9o" target="_blank" rel="noopener">▶ Vídeo no YouTube</a></div></div></article>
+<article class="feat" id="oraculo"><div class="media"><img class="shot" src="assets/oraculo-shot.webp" alt="Tela do Oráculo dos Sonhos" loading="lazy"></div>
+<div class="feat-body"><div class="head"><img class="icon" src="assets/oraculo-icon.webp" alt="Ícone do Oráculo dos Sonhos"><div><div class="cat">Estilo de vida</div><h3>Oráculo dos Sonhos</h3></div></div>
+<span class="status">Na fila de lançamento</span><p class="desc">Interpretação de sonhos com inteligência artificial, horóscopo do dia, semana e mês, e numerologia do teu nome e nascimento. Para reflexão e autoconhecimento, com voz que lê para ti e sorte do dia.</p>
+<h4>O que tem no app</h4><ul class="feats"><li>Interpretação de sonhos com IA</li><li>Horóscopo dia, semana e mês</li><li>Numerologia pelo nome e nascimento</li><li>Sorte do dia: 6 números e cor</li><li>Voz que lê o resultado</li><li>Histórico de sonhos de 7 dias</li></ul>
+<dl class="ficha"><div><dt>Idiomas</dt><dd>9 idiomas, automático</dd></div><div><dt>Internet</dt><dd>Precisa de internet para a IA</dd></div><div><dt>Preço</dt><dd>1ª interpretação grátis + Pro R$ 4,90/mês</dd></div><div><dt>Estado</dt><dd>Na fila de lançamento</dd></div></dl>
+<div class="actions"><span class="btn soon">Em breve na Play Store</span></div></div></article>
+<article class="feat" id="mare"><div class="media"><img class="shot" src="assets/mare-shot.webp" alt="Tela do Maré" loading="lazy"><img class="shot small" src="assets/mare-jogando-chefao-rainha.webp" alt="Tela do Maré" loading="lazy"><img class="shot small" src="assets/mare-jogando-vulcao.webp" alt="Tela do Maré" loading="lazy"><img class="shot small" src="assets/mare-skins-lendarias.webp" alt="Tela do Maré" loading="lazy"></div>
+<div class="feat-body"><div class="head"><img class="icon" src="assets/mare-icon.webp" alt="Ícone do Maré"><div><div class="cat">Jogos</div><h3>Maré</h3></div></div>
+<span class="status">Na fila de lançamento</span><p class="desc">Jogo infantil subaquático: uma água-viva herói defendendo o mar das hordas. Chefões, skins lendárias, poderes e qualidade automática que se ajusta ao celular, sem reduzir a horda.</p>
+<h4>O que tem no app</h4><ul class="feats"><li>Água-viva herói dos mares</li><li>Hordas e chefões</li><li>Skins lendárias</li><li>Poderes e evolução</li><li>Qualidade automática por celular</li><li>Testado em 2, 4, 6 e 8 GB</li></ul>
+<dl class="ficha"><div><dt>Idiomas</dt><dd>9 idiomas, automático</dd></div><div><dt>Internet</dt><dd>Funciona offline</dd></div><div><dt>Preço</dt><dd>Grátis</dd></div><div><dt>Estado</dt><dd>Na fila de lançamento</dd></div></dl>
+<div class="actions"><span class="btn soon">Em breve na Play Store</span></div></div></article>
+<article class="feat" id="vez"><div class="media"><img class="shot" src="assets/vez-shot.webp" alt="Tela do Vez" loading="lazy"></div>
+<div class="feat-body"><div class="head"><img class="icon" src="assets/vez-icon.webp" alt="Ícone do Vez"><div><div class="cat">Produtividade</div><h3>Vez</h3></div></div>
+<span class="status">Na fila de lançamento</span><p class="desc">Tabela de tarefas da semana para organizar a rotina e compartilhar com quem divide a casa ou o trabalho. Quem faz o quê, em qual dia, sem discussão.</p>
+<h4>O que tem no app</h4><ul class="feats"><li>Tabela de tarefas da semana</li><li>Compartilha a semana em imagem</li><li>Rotina da casa ou do trabalho</li><li>Simples de olhar e usar</li></ul>
+<dl class="ficha"><div><dt>Idiomas</dt><dd>9 idiomas, automático</dd></div><div><dt>Internet</dt><dd>Funciona offline</dd></div><div><dt>Preço</dt><dd>Em definição</dd></div><div><dt>Estado</dt><dd>Na fila de lançamento</dd></div></dl>
+<div class="actions"><span class="btn soon">Em breve na Play Store</span></div></div></article>
 </section>
 
-<footer>
-  <p>© 2026 Jonas.dev · Capão da Canoa, Brasil · <a href="https://jonasmgs.github.io/fabrica-de-apps-politica/">Política de privacidade</a> · <a href="mailto:gastroon@gmail.com">gastroon@gmail.com</a></p>
-</footer>
+<section class="faq" id="faq"><h2>Perguntas frequentes</h2>
+<details><summary>Os apps são grátis?</summary><p>Sim, grátis para começar. Quem quiser mais assina o Pro, com preço justo por país, ligado à conta Google.</p></details>
+<details><summary>Funcionam offline?</summary><p>Quase todos sim, com os dados no teu aparelho. O Oráculo dos Sonhos precisa de internet para a inteligência artificial interpretar.</p></details>
+<details><summary>Quando lançam na Play Store?</summary><p>MATICA, Bolso em Dia, OilTrack, Babycolor e Eco estão em teste fechado. Oráculo dos Sonhos, Maré e Vez são os próximos da fila.</p></details>
+<details><summary>Em quais idiomas?</summary><p>9 idiomas, automático pelo idioma do celular: português, inglês, espanhol, francês, alemão, italiano, hindi, indonésio e árabe.</p></details>
+<details><summary>Precisa criar conta?</summary><p>Não. Sem cadastro, sem rastreamento e sem vender informação de ninguém.</p></details>
+<details><summary>Como falo com o desenvolvedor?</summary><p>Direto comigo: gastroon@gmail.com ou WhatsApp 51 99381-9266.</p></details></section>
+
+<section class="info">
+<div><h3>Privacidade de verdade</h3><p>Os teus dados ficam no teu aparelho. Sem conta, sem rastreamento, sem vender informação de ninguém.</p></div>
+<div><h3>Preço justo</h3><p>Versão grátis de verdade e Pro barato, ligado à tua conta Google: trocou de celular, o Pro volta contigo.</p></div>
+<div><h3>Suporte direto</h3><p>Fala comigo em <a href="mailto:gastroon@gmail.com">gastroon@gmail.com</a> ou no WhatsApp 51 99381-9266.</p></div>
+</section>
+
+<section class="cta"><h2>Quer testar antes de todo mundo?</h2>
+<p>Entra no grupo de testadores e recebe os apps em teste fechado direto na Play Store.</p>
+<a class="btn play" href="mailto:gastroon@gmail.com?subject=Quero%20ser%20testador%20Jonas%20Apps">Quero ser testador</a></section>
+
+<footer><p>© 2026 Jonas.dev · Capão da Canoa, Brasil</p>
+<p style="margin-top:8px"><a href="#apps">Aplicativos</a> · <a href="#como">Como funciona</a> · <a href="#faq">Perguntas</a> · <a href="https://jonasmgs.github.io/fabrica-de-apps-politica/">Política de privacidade</a> · <a href="mailto:gastroon@gmail.com">gastroon@gmail.com</a> · WhatsApp 51 99381-9266</p></footer>
 </div>
-
-<script>
-const APPS=[
- {id:'matica',name:'MATICA Matemática',cat:'Educação',group:'educacao',status:'Teste fechado na Play Store',desc:'Matemática em passinhos: níveis do 1+1 até funções, depois níveis infinitos cada vez mais difíceis. Escreve o número com o dedo!',video:'HtYpqK2YjSo'},
- {id:'bolso',name:'Bolso em Dia',cat:'Finanças',group:'utilidade',status:'Teste fechado na Play Store',desc:'Descobre quanto sobra por dia: gastos, receitas, contas recorrentes, metas e orçamento em PDF.',video:'CdOat3uCZsw'},
- {id:'oiltrack',name:'OilTrack',cat:'Auto e veículos',group:'utilidade',status:'Teste fechado na Play Store',desc:'Troca de óleo sem esquecer: conta os km mesmo com o app fechado e avisa na hora certa. Gastos, combustível e documentos do carro.',video:'uBYBtQvN3-k'},
- {id:'babycolor',name:'Babycolor',cat:'Infantil',group:'educacao',status:'Teste fechado na Play Store',desc:'Cores, números e sons para os pequenos aprenderem brincando, com voz carinhosa.',video:'XsuWzklO1fE'},
- {id:'eco',name:'Eco',cat:'Música e áudio',group:'utilidade',status:'Teste fechado na Play Store',desc:'Gravador de áudio e de tela com som interno, simples e direto.',video:'J3Ede4YS_9o'},
- {id:'oraculo',name:'Oráculo dos Sonhos',cat:'Estilo de vida',group:'utilidade',status:'Na fila de lançamento',desc:'Interpretação de sonhos, horóscopo e numerologia para reflexão e autoconhecimento.',video:''},
- {id:'mare',name:'Maré',cat:'Jogos',group:'jogos',status:'Na fila de lançamento',desc:'Jogo infantil subaquático: uma água-viva herói defendendo o mar das hordas.',video:''},
- {id:'vez',name:'Vez',cat:'Produtividade',group:'utilidade',status:'Na fila de lançamento',desc:'Tabela de tarefas da semana para organizar e compartilhar com quem divide a rotina.',video:''},
-];
-const grid=document.getElementById('apps');
-function render(f){
-  grid.innerHTML=APPS.filter(a=>f==='todos'||a.group===f).map(a=>`
-  <article class="card">
-    <img class="shot" src="assets/${a.id}-shot.webp" onerror="this.style.display='none'" alt="Tela do ${a.name}" loading="lazy">
-    <div class="body">
-      <div class="head"><img class="icon" src="assets/${a.id}-icon.webp" onerror="this.style.display='none'" alt="Ícone do ${a.name}">
-      <div><div class="cat">${a.cat}</div><h2>${a.name}</h2></div></div>
-      <span class="status">${a.status}</span>
-      <p>${a.desc}</p>
-      <div class="actions">
-        <span class="btn soon">Em breve na Play Store</span>
-        ${a.video?`<a class="btn video" href="https://youtube.com/shorts/${a.video}" target="_blank" rel="noopener">Ver vídeo</a>`:''}
-      </div>
-    </div>
-  </article>`).join('');
-}
-render('todos');
-const EXTRA={mare:['mare-jogando-chefao-rainha.webp','mare-jogando-vulcao.webp','mare-skins-lendarias.webp']};
-document.getElementById('feats').innerHTML=APPS.map(a=>`
-<article class="feat"><div class="media">
-<img src="assets/${a.id}-shot.webp" alt="Tela do ${a.name}" loading="lazy">
-${(EXTRA[a.id]||[]).map(x=>`<img class="small" src="assets/${x}" alt="Tela do ${a.name}" loading="lazy">`).join('')}
-${a.video?`<iframe src="https://www.youtube-nocookie.com/embed/${a.video}" title="Vídeo do ${a.name} no YouTube" loading="lazy" allow="accelerometer;autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe>`:''}
-</div><div><div class="cat">${a.cat}</div><h3>${a.name}</h3><span class="status">${a.status}</span><p style="margin-top:12px">${a.desc}</p>
-<div class="actions"><span class="btn soon">Em breve na Play Store</span>${a.video?`<a class="btn video" href="https://youtube.com/shorts/${a.video}" target="_blank" rel="noopener">Abrir no YouTube</a>`:''}</div></div></article>`).join('');
-
-document.getElementById('filters').addEventListener('click',e=>{
-  const b=e.target.closest('button'); if(!b)return;
-  document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x===b));
-  render(b.dataset.f);
-});
-</script>
 </body>
 </html>
